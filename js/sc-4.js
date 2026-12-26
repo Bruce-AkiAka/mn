@@ -73,7 +73,7 @@
     } };
 
   /* ── 5층 은나무 이야기 ── */
-  var TREE = [['도착', 'Ирэлт', 'Arrival'], ['설계', 'Зохиомж', 'Design'], ['나팔 소리', 'Бүрээний дуу', 'The trumpet'], ['다섯 음료', 'Таван ундаа', 'Five drinks'], ['오늘', 'Өнөөдөр', 'Today']];
+  var TREE = [['도착', 'Ирэлт', 'Arrival'], ['설계', 'Зохиомж', 'Design'], ['나팔 소리', 'Бүрээний дуу', 'The trumpet'], ['5가지 음료', 'Таван ундаа', 'Five drinks'], ['오늘', 'Өнөөдөр', 'Today']];
   var PP = 'uniform sampler2D M;uniform float k,w,t;varying vec2 uv;void main(){vec2 u=uv;float f=fbm(u*vec2(7.,4.)),g=fbm(u*vec2(60.,34.)),fi=ns(vec2(u.x*340.,u.y*24.));vec3 p=vec3(.87,.77,.59)*(.82+.30*f)*(.94+.10*g)*(.97+.05*fi);vec2 v=(u-.5)*vec2(1.1,1.2);p*=1.10-dot(v,v)*.95;p=mix(p,p*vec3(.72,.58,.42),smoothstep(.62,.78,f)*.45);\n' +
     'vec3 m=texture2D(M,u+(vec2(ns(u*50.),ns(u*50.+9.))-.5)*.0016).rgb;float cut=1.-smoothstep(.885,.915,u.y);float gr=smoothstep(m.b-.03,m.b+.05,k*1.1);float ink=m.r*gr*cut*(.70+.45*g);float wash=m.g*cut*smoothstep(m.b-.05,m.b+.12,w*1.15)*(.35+.4*f);p=mix(p,p*vec3(.66,.68,.72),wash);p=mix(p,vec3(.20,.12,.07),clamp(ink,0.,.93));float tip=exp(-pow((m.b-k*1.1)*38.,2.))*m.r*cut*step(k,.96);p+=vec3(.9,.45,.12)*tip*.7;gl_FragColor=vec4(p,1.);}';
   var TT = 'uniform sampler2D T,M;uniform float t,z,li,run,snd,dim;uniform vec2 ce;varying vec2 uv;void main(){vec2 u=ce+(uv-ce)/z;vec2 o=vec2(.638,.03);vec2 dv=(u-o)*vec2(1.778,1.);float r=length(dv),w=0.;for(int i=0;i<4;i++){float q=fract(t*.42+float(i)*.25);w+=exp(-pow((r-q*1.25)*30.,2.))*(1.-q);}u+=normalize(dv+1e-4)*w*snd*.006;\n' +
@@ -115,12 +115,12 @@
       // 유리 반사
       c.save(); c.globalCompositeOperation = 'lighter'; K.poly(c, [[60, 0], [250, 0], [-20, 720], [-210, 720]], 'rgba(255,255,255,.035)'); K.poly(c, [[620, 0], [670, 0], [400, 720], [350, 720]], 'rgba(255,255,255,.03)'); c.restore();
       var y = 96; QA[s.who || 0].forEach(function (q, i) { var a = sg(t, 1 + i * 4, 1.6 + i * 4) * k; if (!a) return; c.save(); c.globalAlpha = a; c.font = '600 28px ' + K.F; var ls = K.wrap(c, L(q[1]), 372), h = ls.length * 38 + 40, x = q[0] ? 800 : 832; box(c, x, y, 426, h, 14, q[0] ? 'rgba(10,46,76,.90)' : 'rgba(30,34,46,.92)', q[0] ? 'rgba(130,215,255,.55)' : 'rgba(255,255,255,.22)', 1.5); ls.forEach(function (l, j) { tx(c, l, x + 26, y + 40 + j * 38, 28, q[0] ? '#dff4ff' : '#fff'); }); if (!q[0] && t < 7.6) for (var j = 0; j < 9; j++) { var hh = 5 + Math.abs(Math.sin(t * 9 + j * 1.3)) * 18; c.fillStyle = '#ffcf6a'; c.fillRect(x + 340 + j * 7, y + h + 16 - hh / 2, 4, hh); } y += h + 30; c.restore(); });
-      if (k < .5) tag(c, ['화면 꺼짐. 유리 뒤 전시가 그대로 보임', 'Дэлгэц унтарсан. Шилний цаадах үзмэр хэвээр харагдана', 'Display off. The exhibit behind the glass stays visible'], 640, 668, 26, { al: 'center', a: 1 - k * 2 });
+      if (k < .5) tag(c, ['화면 꺼짐. 유리 뒤 전시는 계속 보임', 'Дэлгэц унтарсан. Шилний цаадах үзмэр хэвээр харагдана', 'Display off. The exhibit behind the glass stays visible'], 640, 668, 26, { al: 'center', a: 1 - k * 2 });
     } };
 
   /* ── 5층 열린 수장고 + 위치 태그 ── */
   var OB = [['plate', 'plate', .10, 430, .16], ['ewer', 'ewer', .42, 400, .10, .8], ['pot1', 'pot1', .50, 440, .10, .6], ['mask', 'mask', .30, 420, .04]], BX = { plate: [376, 196, 546, 342], ewer: [376, 47, 546, 193], pot1: [196, 47, 367, 193], mask: [555, 196, 725, 342] };
-  SC.storage = { w: 1280, h: 720, dur: 12, poster: 2, loop: true, ctl: [{ k: 'sel', type: 'opts', v: 0, items: ['A', 'B', 'C', 'D'].map(function (x) { return ['소장품 ' + x, 'Эд өлгийн зүйл ' + x, 'Object ' + x]; }) }, { k: 'rot', type: 'range', min: -60, max: 60, step: 1, v: 28, lab: ['돌려 보기', 'Эргүүлэх', 'Rotate'] }],
+  SC.storage = { w: 1280, h: 720, dur: 12, poster: 2, loop: true, ctl: [{ k: 'sel', type: 'opts', v: 0, items: ['A', 'B', 'C', 'D'].map(function (x) { return ['소장품 ' + x, 'Эд өлгийн зүйл ' + x, 'Object ' + x]; }) }, { k: 'rot', type: 'range', min: -60, max: 60, step: 1, v: 28, lab: ['회전', 'Эргүүлэх', 'Rotate'] }],
     draw: function (c, t, s) {
       c.fillStyle = K.grad(c, 0, 720, ['#12161f', '#0a0c12', '#15171c']); c.fillRect(0, 0, 1280, 720); GX.need('shelf'); var o = OB[s.sel || 0], a = s.play ? Math.sin(t / 12 * TAU) * .95 : (s.rot || 0) * Math.PI / 180, cx = 320, by = 596; GX.need(o[0], o[0] + '_d');
       glow(c, cx, 300, 460, '#3a3226', .9); var g = c.createRadialGradient(cx, by + 26, 10, cx, by + 26, 330); g.addColorStop(0, 'rgba(214,190,150,.30)'); g.addColorStop(1, 'rgba(214,190,150,0)'); c.save(); c.translate(0, (by + 26) * .78); c.scale(1, .22); c.fillStyle = g; c.fillRect(cx - 340, by - 340, 680, 720); c.restore();

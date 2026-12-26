@@ -61,7 +61,7 @@
       Object.keys(CN).forEach(function (n) { var g = GEO.city[n], up = n === 'a' || n === 'k' || n === 'v'; dot(c, g[0], g[1], 6, '#fff', '#b5531e', 3); tag(c, CN[n], g[0], g[1] + (up ? -32 : 34), 23, { al: 'center', f: 'rgba(12,14,24,.80)' }); });
       /* 물건 사진 */
       var W = 236, H = 176, X = cl(e[0] - W / 2, 20, 1040), Y = e[1] > 330 ? e[1] - H - 74 : e[1] + 66; Y = cl(Y, 18, 470); c.save(); c.globalAlpha = sg(t, 0, .6) * (1 - sg(t, 11.4, 12)); c.shadowColor = 'rgba(0,0,0,.75)'; c.shadowBlur = 30; c.shadowOffsetY = 10; box(c, X, Y, W, H, 12, '#14110f'); c.shadowColor = 'transparent'; c.save(); rr(c, X, Y, W, H, 12); c.clip(); good(c, sel, X, Y, W, H); K.shade(c, Y + H - 70, 1280, 70, .85); c.restore(); box(c, X, Y, W, H, 12, null, GOLD, 2.5); tx(c, GOODS[sel], X + 18, Y + H - 24, 27, '#fff', { b: 700, sh: '#000' }); ln(c, [[e[0], e[1] + (Y > e[1] ? 14 : -14)], [cl(e[0], X + 20, X + W - 20), Y > e[1] ? Y : Y + H]], GOLD, 2); c.restore();
-      tx(c, ['경로와 역참은 예시. 가설 구간은 따로 표시', 'Зам, өртөө нь жишээ. Таамгийн хэсгийг тусад нь тэмдэглэнэ', 'Routes and stations are examples; hypotheses are marked separately'], 24, 694, 22, 'rgba(255,255,255,.86)', { sh: '#000' }); c.restore();
+      tx(c, ['경로와 역참은 예시. 가설 구간은 별도 표시', 'Зам, өртөө нь жишээ. Таамгийн хэсгийг тусад нь тэмдэглэнэ', 'Routes and stations are examples; hypotheses are marked separately'], 24, 694, 22, 'rgba(255,255,255,.86)', { sh: '#000' }); c.restore();
     } };
   function at2(p, d, l) { if (l < 0) return null; for (var i = 0; i < d.length; i++) { if (l <= d[i]) return [mix(p[i][0], p[i + 1][0], l / d[i]), mix(p[i][1], p[i + 1][1], l / d[i])]; l -= d[i]; } return p[p.length - 1]; }
 

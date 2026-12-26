@@ -17,7 +17,7 @@
       /* 유물 */
       var e = ERA[n], X = 60, Y = 214, W = 330, H = 330; c.save(); c.globalAlpha = k * o; if (e[4] === 'sun') { glow(c, X + 165, Y + 165, 230, '#b5771e', .5); if (GX.begin(450, 720)) { GX.relief({ n: 'sunmoon', x: X + 165, y: Y + 165, s: 320, ry: Math.sin(t * 1.4) * .5, th: .1, amb: .42, dif: .42, spec: .30, gloss: 18, bump: 1.8, L: [Math.sin(t * 1.4) * 1.2, .5, .7] }); GX.end(c, 0, 0, 450, 720); } else K.cut(c, 'sunmoon', X + 165, Y + 165, 320); }
       else { c.save(); c.shadowColor = 'rgba(0,0,0,.7)'; c.shadowBlur = 30; box(c, X, Y, W, H, 8, '#111'); c.restore(); c.save(); rr(c, X, Y, W, H, 8); c.clip(); K.ph(c, e[4], X, Y, W, H, 1.02 + u * .03, .5, .5); c.restore(); box(c, X, Y, W, H, 8, null, 'rgba(232,189,106,.7)', 2); } c.restore();
-      tx(c, [e[0], e[1], e[2]], 60, 92, 62, '#fff', { b: 800, a: k, sh: '#000' }); tag(c, [e[3] + '층에서 관람', e[3] + ' давхарт үзнэ', 'See floor ' + e[3]], 60, 162, 30, { f: '#b5331e', a: k });
+      tx(c, [e[0], e[1], e[2]], 60, 92, 62, '#fff', { b: 800, a: k, sh: '#000' }); tag(c, [e[3] + '층에서 관람', e[3] + '-р давхарт үзнэ', 'See floor ' + e[3]], 60, 162, 30, { f: '#b5331e', a: k });
       for (i = 0; i < 7; i++) { box(c, 60 + i * 168, 664, 156, 6, 3, 'rgba(255,255,255,.22)'); if (i <= n) box(c, 60 + i * 168, 664, 156 * (i < n ? 1 : cl(u / 2)), 6, 3, '#ffcf6a'); } tx(c, ['범위는 개략 표시. 지도는 감수 후 확정', 'Хүрээг ерөнхийд нь харуулав. Газрын зургийг хяналтын дараа батална', 'Extents are schematic. Map to be finalised after review'], 60, 626, 22, 'rgba(230,236,248,.86)', { sh: '#000' });
     } };
 
@@ -70,7 +70,7 @@
     } };
 
   /* ── AI 해설사 ── */
-  var TALK = [[0, ['이 수레는 어디에 쓰였습니까?', 'Энэ тэргийг юунд ашигладаг байсан бэ?', 'What was this chariot used for?']], [1, ['검수한 자료에서 답을 찾고 있습니다.', 'Хянасан эх сурвалжаас хариулт хайж байна.', 'Looking for the answer in reviewed sources.']], [2, ['출처: 박물관 유물 자료', 'Эх сурвалж: музейн үзмэрийн мэдээлэл', 'Source: museum object record']]];
+  var TALK = [[0, ['이 수레는 어디에 사용되었습니까?', 'Энэ тэргийг юунд ашигладаг байсан бэ?', 'What was this chariot used for?']], [1, ['검수한 자료에서 답을 찾고 있습니다.', 'Хянасан эх сурвалжаас хариулт хайж байна.', 'Looking for the answer in reviewed sources.']], [2, ['출처: 박물관 유물 자료', 'Эх сурвалж: музейн үзмэрийн мэдээлэл', 'Source: museum object record']]];
   SC.guide = { w: 1280, h: 720, dur: 10, poster: 8, loop: true,
     draw: function (c, t) {
       c.fillStyle = '#0a0908'; c.fillRect(0, 0, 1280, 720); if (!GX.need('rm4')) return; var i, sc = sg(t, .1, 1.6); K.ph(c, 'rm4', 0, 0, 1280, 720, 1.12 + .10 * Math.sin(t * TAU / 20), .42, .25); var g = c.createLinearGradient(560, 0, 1000, 0); g.addColorStop(0, 'rgba(8,7,8,.10)'); g.addColorStop(1, 'rgba(8,7,8,.86)'); c.fillStyle = g; c.fillRect(0, 0, 1280, 720);
@@ -89,7 +89,7 @@
       var q = P(k), z = S(q[1]), B = GX.img('bots'), bw = B.naturalWidth / 7, bh = B.naturalHeight / 2, fr = k <= 0 ? 10 : k >= 1 ? 8 : Math.round(mix(6, 1, sg(k, 0, .25)) + mix(0, 5, sg(k, .8, 1))), H = 470 * z, W = H * bw / bh, bob = Math.sin(t * 5) * 1.2 * z; c.save(); c.globalCompositeOperation = 'lighter'; c.save(); c.translate(q[0], q[1] - 6); c.scale(1, .3); glow(c, 0, 0, 150 * z, '#ffe6b0', .35); c.restore(); c.restore(); c.drawImage(B, fr % 7 * bw, (fr / 7 | 0) * bh, bw, bh, q[0] - W / 2, q[1] - H * .93 + bob, W, H);
       /* 승강기 도착 */
       if (t > 9.2) { var a = sg(t, 9.2, 9.9) * (1 - sg(t, 11.5, 12)); glow(c, 864, 250, 190, '#ffcf8a', .5 * a); }
-      tag(c, [['3층으로 안내합니다', '3 давхар руу хөтөлнө', 'This way to floor 3'], ['3 давхар руу хөтөлнө', 'This way to floor 3', '3 давхар руу хөтөлнө']][(t / 3 | 0) % 2], q[0] + 20, q[1] - H * .99, 28, { al: 'center', f: 'rgba(255,255,255,.95)', c: '#14233d', a: sg(t, .3, .8) });
+      tag(c, [['3층으로 안내합니다', '3-р давхар руу хөтөлнө', 'This way to floor 3'], ['3 давхар руу хөтөлнө', 'This way to floor 3', '3 давхар руу хөтөлнө']][(t / 3 | 0) % 2], q[0] + 20, q[1] - H * .99, 28, { al: 'center', f: 'rgba(255,255,255,.95)', c: '#14233d', a: sg(t, .3, .8) });
     } };
 
   /* ── AR 안경 ── */
@@ -124,7 +124,7 @@
   SC.crowd = { w: 1280, h: 720, dur: 12, poster: 5, loop: true,
     draw: function (c, t) {
       c.fillStyle = '#090c14'; c.fillRect(0, 0, 1280, 720); if (!GX.need('fl3', 'fl4', 'fl5', 'fl6', 'fl7', 'fl8')) return; for (var i = 0; i < 6; i++) { var f = 8 - i, v = .5 + .45 * Math.sin(t * .52 + i * 1.9), y = 44 + i * 108, X = 210, W = 760, H = 94, col = v > .72 ? [232, 84, 52] : v > .4 ? [240, 178, 66] : [70, 196, 134], cs = col.join(), j, r = K.rng(40 + i);
-        tx(c, [f + '층', f + ' давхар', 'Floor ' + f], 186, y + H / 2, 30, '#fff', { b: 700, al: 'right' }); c.save(); c.shadowColor = 'rgba(' + cs + ',.55)'; c.shadowBlur = 20; box(c, X, y, W, H, 8, '#0f1420'); c.restore(); c.save(); rr(c, X, y, W, H, 8); c.clip(); K.ph(c, 'fl' + f, X, y, W, H, 1, .5, .55); c.fillStyle = 'rgba(8,10,20,.46)'; c.fillRect(X, y, W, H); c.globalCompositeOperation = 'lighter'; var n = 6 + v * 40; for (j = 0; j < 46; j++) { var a = cl(n - j), sp = (r() - .5) * 26, px = X + ((r() * W + t * sp) % W + W) % W, py = y + H * (.52 + .40 * r()) + Math.sin(t * (.5 + r()) + j) * 3; if (a <= 0) continue; glow(c, px, py, 44, 'rgb(' + cs + ')', .20 * a); c.globalAlpha = a; c.drawImage(spark('#fff3d8'), px - 7, py - 7, 14, 14); c.globalAlpha = 1; } c.restore(); box(c, X, y, W, H, 8, null, 'rgba(' + cs + ',.85)', 2);
+        tx(c, [f + '층', f + '-р давхар', 'Floor ' + f], 186, y + H / 2, 30, '#fff', { b: 700, al: 'right' }); c.save(); c.shadowColor = 'rgba(' + cs + ',.55)'; c.shadowBlur = 20; box(c, X, y, W, H, 8, '#0f1420'); c.restore(); c.save(); rr(c, X, y, W, H, 8); c.clip(); K.ph(c, 'fl' + f, X, y, W, H, 1, .5, .55); c.fillStyle = 'rgba(8,10,20,.46)'; c.fillRect(X, y, W, H); c.globalCompositeOperation = 'lighter'; var n = 6 + v * 40; for (j = 0; j < 46; j++) { var a = cl(n - j), sp = (r() - .5) * 26, px = X + ((r() * W + t * sp) % W + W) % W, py = y + H * (.52 + .40 * r()) + Math.sin(t * (.5 + r()) + j) * 3; if (a <= 0) continue; glow(c, px, py, 44, 'rgb(' + cs + ')', .20 * a); c.globalAlpha = a; c.drawImage(spark('#fff3d8'), px - 7, py - 7, 14, 14); c.globalAlpha = 1; } c.restore(); box(c, X, y, W, H, 8, null, 'rgba(' + cs + ',.85)', 2);
         dot(c, 1010, y + H / 2, 10, 'rgb(' + cs + ')'); glow(c, 1010, y + H / 2, 34, 'rgb(' + cs + ')', .7); tx(c, v > .72 ? ['혼잡', 'Ачаалалтай', 'Busy'] : v > .4 ? ['보통', 'Дунд', 'Moderate'] : ['여유', 'Чөлөөтэй', 'Quiet'], 1036, y + H / 2, 30, '#fff', { b: 700 }); }
     } };
 })(window.K);
